@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PQP · Informe de Actividad X — Depósito Milena Barranquilla · Acumulado 02 Oct - 30 Nov 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --p-navy: #241c1c; --p-deep: #a30000; --p-blue: #E1000F; --p-sky: #ff5c5c; --p-aqua: #ff4b4b; --p-mint: #ffdede;
+    --p-fresh: #fff0f0; --p-white: #ffffff; --p-gray: #8a7a7b; --p-gray2: #cdc0c1;
+    --p-border: #ecd8d8; --p-line: #f1e8e8; --p-soft: #f6f5f5; --p-green: #0e7a5f; --p-orange: #a86a1a;
+    --p-red: #7a2020; --p-gold: #a37b3a; --p-plum: #6b4e88; --p-graddark: #7a0000;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--p-soft); color: var(--p-navy); margin: 0; padding: 0; overflow-x: hidden; letter-spacing: -0.005em; }
+
+.hero { height: 480px; background: radial-gradient(circle at 80% 15%, rgba(255,255,255,0.14), transparent 55%), linear-gradient(140deg, var(--p-aqua) 0%, var(--p-blue) 55%, var(--p-graddark) 100%); display: flex; align-items: center; justify-content: center; text-align: center; color: white; position: relative; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--p-graddark), var(--p-blue), var(--p-sky)); }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(180deg, transparent, var(--p-soft)); }
+.hero-topbar { position: absolute; top: 30px; left: 50px; right: 50px; display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); font-weight: 600; z-index: 3; }
+.hero-topbar .brand-mark { display: inline-flex; align-items: center; gap: 12px; }
+.hero-topbar .brand-mark .mk { width: 32px; height: 32px; border: 1.5px solid rgba(255, 255, 255, 0.85); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; }
+.hero-topbar .meta { display: flex; gap: 40px; }
+.hero-topbar .meta div span:first-child { color: rgba(255, 255, 255, 0.55); margin-right: 8px; }
+.hero-content { position: relative; z-index: 2; padding: 0 40px; max-width: 1080px; }
+.hero .brand-line { font-size: 0.75rem; letter-spacing: 8px; text-transform: uppercase; color: var(--p-fresh); font-weight: 700; margin-bottom: 22px; }
+.hero h1 { font-size: 4.6rem; font-weight: 900; margin: 0; letter-spacing: -3px; line-height: 1; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.30); }
+.hero h1 .lit { font-weight: 300; color: rgba(255, 255, 255, 0.85); }
+.hero h1 .accent { background: linear-gradient(90deg, #ffffff, var(--p-mint)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero .subtitle { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 9px; margin-top: 30px; font-weight: 600; color: var(--p-fresh); }
+.hero .hero-facts { display: flex; gap: 60px; justify-content: center; margin-top: 45px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.18); max-width: 720px; margin-left: auto; margin-right: auto; }
+.hero .hero-facts div .n { font-size: 1.9rem; font-weight: 800; color: white; line-height: 1; letter-spacing: -1px; }
+.hero .hero-facts div .l { font-size: 0.66rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); margin-top: 8px; font-weight: 600; }
+
+.container { max-width: 1360px; margin: -80px auto 0; padding: 0 20px; position: relative; z-index: 3; }
+
+.exec-summary { background: var(--p-white); padding: 55px; border-radius: 4px; box-shadow: 0 25px 55px -10px rgba(26, 18, 16, 0.14); margin-bottom: 45px; border: 1px solid var(--p-border); position: relative; overflow: hidden; }
+.exec-summary::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--p-graddark), var(--p-blue), var(--p-sky)); }
+.exec-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--p-line); padding-bottom: 24px; margin-bottom: 40px; }
+.exec-head .kicker { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--p-gray); font-weight: 700; }
+.exec-head h2 { font-size: 1.6rem; margin: 0; font-weight: 800; letter-spacing: -1px; color: var(--p-navy); }
+.exec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 50px; }
+.exec-item { display: flex; gap: 20px; }
+.exec-item .ico { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #fdeceb; color: var(--p-blue); border-radius: 4px; font-size: 1rem; }
+.exec-item h4 { margin: 0 0 8px; color: var(--p-navy); text-transform: uppercase; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; }
+.exec-item p { margin: 0; font-size: 0.9rem; line-height: 1.65; color: var(--p-gray); }
+.exec-item p strong { color: var(--p-navy); font-weight: 700; }
+
+.spotlight { background: linear-gradient(140deg, var(--p-aqua) 0%, var(--p-blue) 55%, var(--p-graddark) 100%); color: white; border-radius: 4px; padding: 40px 50px; margin-bottom: 45px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; box-shadow: 0 20px 45px rgba(122, 0, 0, 0.25); position: relative; overflow: hidden; }
+.spotlight::after { content: ''; position: absolute; top: -120px; right: -120px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%); border-radius: 50%; }
+.sp-stat { text-align: left; border-right: 1px solid rgba(255, 255, 255, 0.14); padding-right: 20px; position: relative; z-index: 1; }
+.sp-stat:last-child { border-right: none; }
+.sp-stat .sp-lbl { font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p-fresh); font-weight: 700; margin-bottom: 14px; opacity: 0.9; }
+.sp-stat h2 { font-size: 2.5rem; font-weight: 800; margin: 0; color: white; letter-spacing: -1.5px; line-height: 1; }
+.sp-stat h2 small { font-size: 1rem; font-weight: 600; color: rgba(255, 255, 255, 0.6); margin-left: 4px; }
+.sp-stat .sp-sub { font-size: 0.75rem; color: rgba(255, 255, 255, 0.62); margin-top: 12px; line-height: 1.5; font-weight: 500; }
+
+.section-hero { display: flex; align-items: baseline; gap: 22px; margin: 65px 0 6px; }
+.section-hero .num { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--p-gray); font-weight: 800; padding: 6px 12px; border: 1px solid var(--p-border); border-radius: 2px; }
+.section-title { font-size: 2.1rem; font-weight: 800; text-align: left; color: var(--p-navy); margin: 0; letter-spacing: -1.2px; line-height: 1.1; }
+.section-title em { font-style: normal; color: var(--p-blue); font-weight: 800; }
+.section-sub { color: var(--p-gray); font-size: 0.94rem; margin: 14px 0 32px; max-width: 880px; line-height: 1.65; }
+.subsection-title { font-size: 1.2rem; font-weight: 800; color: var(--p-navy); margin: 38px 0 10px; letter-spacing: -0.4px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 26px; }
+.kpi-card { background: var(--p-white); padding: 26px 24px; border-radius: 4px; border: 1px solid var(--p-border); transition: 0.2s; position: relative; }
+.kpi-card:hover { border-color: var(--p-blue); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(26, 18, 16, 0.08); }
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; height: 2px; width: 40px; background: var(--p-blue); }
+.kpi-card .k-ico { width: 32px; height: 32px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; color: var(--p-blue); font-size: 1rem; }
+.kpi-card .k-lbl { font-size: 0.66rem; font-weight: 800; color: var(--p-gray); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+.kpi-card h3 { font-size: 2.3rem; margin: 0; color: var(--p-navy); font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+.kpi-card h3 small { font-size: 1rem; font-weight: 500; color: var(--p-gray); margin-left: 3px; }
+.kpi-card .k-note { font-size: 0.77rem; color: var(--p-gray); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--p-line); line-height: 1.55; }
+.kpi-card.pos::before, .kpi-card.pos h3, .kpi-card.pos .k-ico { color: var(--p-green); }
+.kpi-card.pos::before { background: var(--p-green); }
+.kpi-card.warn::before, .kpi-card.warn h3, .kpi-card.warn .k-ico { color: var(--p-orange); }
+.kpi-card.warn::before { background: var(--p-orange); }
+.kpi-card.neg::before, .kpi-card.neg h3, .kpi-card.neg .k-ico { color: var(--p-red); }
+.kpi-card.neg::before { background: var(--p-red); }
+
+.func-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 26px; }
+.func-block { background: var(--p-white); border: 1px solid var(--p-border); border-radius: 4px; padding: 30px; border-top: 3px solid var(--p-blue); }
+.func-block.impulso { border-top-color: var(--p-orange); }
+.func-block .func-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.func-block .func-ico { width: 36px; height: 36px; border-radius: 4px; background: #fdeceb; color: var(--p-blue); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.func-block.impulso .func-ico { color: var(--p-orange); background: #f7edd6; }
+.func-block h3 { margin: 0; font-size: 1.15rem; color: var(--p-navy); font-weight: 800; letter-spacing: -0.4px; }
+.func-block .func-sub { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--p-gray); font-weight: 700; margin-top: 2px; }
+.func-row { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--p-line); }
+.func-row:last-child { border-bottom: none; padding-bottom: 0; }
+.func-row .fr-lbl { font-size: 0.86rem; color: var(--p-gray); font-weight: 500; }
+.func-row .fr-lbl small { display: block; font-size: 0.71rem; color: var(--p-gray2); margin-top: 2px; }
+.func-row .fr-val { font-size: 1.1rem; font-weight: 800; color: var(--p-navy); font-variant-numeric: tabular-nums; }
+.func-note { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--p-line); font-size: 0.81rem; color: var(--p-gray); line-height: 1.6; }
+.func-note strong { color: var(--p-navy); }
+
+.chart-box { background: var(--p-white); padding: 34px; border-radius: 4px; border: 1px solid var(--p-border); width: 100%; margin-bottom: 26px; }
+.chart-box .cb-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.chart-box h3 { margin: 0; font-size: 1.1rem; color: var(--p-navy); font-weight: 800; letter-spacing: -0.5px; }
+.chart-box .cb-tag { font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p-gray); font-weight: 700; }
+.chart-box .cb-sub { font-size: 0.84rem; color: var(--p-gray); margin: 0 0 24px; line-height: 1.6; max-width: 780px; }
+.chart-container { height: 320px; width: 100%; position: relative; }
+.chart-container-sm { height: 260px; width: 100%; position: relative; }
+.chart-split { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 26px; }
+
+.table-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 30px; }
+.table-container { background: white; padding: 30px; border-radius: 4px; border: 1px solid var(--p-border); }
+.table-container.full { grid-column: 1 / -1; }
+.table-container h3 { margin: 0 0 4px; font-size: 1.02rem; color: var(--p-navy); font-weight: 800; letter-spacing: -0.3px; }
+.table-container .tbl-sub { margin: 0 0 18px; font-size: 0.8rem; color: var(--p-gray); line-height: 1.5; }
+.table-data { width: 100%; border-collapse: collapse; }
+.table-data th { text-align: left; padding: 11px 8px 11px 0; color: var(--p-gray); border-bottom: 1px solid var(--p-navy); font-size: 0.63rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
+.table-data td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--p-line); font-size: 0.85rem; font-weight: 500; color: var(--p-navy); }
+.table-data tr:last-child td { border-bottom: none; border-top: 1px solid var(--p-navy); font-weight: 800; padding-top: 15px; color: var(--p-blue); }
+.table-data .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.table-data.no-total tr:last-child td { border-top: none; border-bottom: 1px solid var(--p-line); font-weight: 500; color: var(--p-navy); padding-top: 12px; }
+.table-scroll { max-height: 420px; overflow-y: auto; }
+.pill { display: inline-block; padding: 3px 10px; font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; border-radius: 2px; border: 1px solid; }
+.pill.neutral { background: var(--p-soft); color: var(--p-gray); border-color: var(--p-border); }
+.pill.accent { background: #fdeceb; color: var(--p-blue); border-color: #f6c9c5; }
+.pill.pos { background: #e0efe9; color: var(--p-green); border-color: #b8dbcc; }
+.pill.warn { background: #f7edd6; color: var(--p-orange); border-color: #e2c896; }
+.pill.neg { background: #f0dcdc; color: var(--p-red); border-color: #d9b6b6; }
+
+.strategy-box { background: linear-gradient(140deg, var(--p-aqua) 0%, var(--p-blue) 55%, var(--p-graddark) 100%); color: white; padding: 55px; border-radius: 4px; margin-bottom: 55px; position: relative; overflow: hidden; }
+.strategy-box::before { content: ''; position: absolute; top: -80px; right: -80px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%); border-radius: 50%; }
+.strategy-box .kick { font-size: 0.7rem; letter-spacing: 3.5px; text-transform: uppercase; color: var(--p-fresh); font-weight: 700; margin-bottom: 16px; position: relative; }
+.strategy-box h3 { font-size: 1.75rem; margin: 0 0 12px; color: white; font-weight: 800; letter-spacing: -1px; position: relative; }
+.strategy-box .sub { color: rgba(255, 255, 255, 0.75); margin: 0 0 36px; font-size: 0.96rem; max-width: 720px; line-height: 1.65; position: relative; }
+.strat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; position: relative; }
+.strat-item { padding: 22px 24px; border-left: 2px solid var(--p-fresh); background: rgba(255, 255, 255, 0.02); }
+.strat-item h6 { color: var(--p-fresh); font-size: 0.66rem; margin: 0 0 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+.strat-item h6 .st-ico { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; color: var(--p-fresh); font-size: 0.82rem; }
+.strat-item p { font-size: 0.86rem; opacity: 0.9; line-height: 1.6; margin: 0; color: rgba(255, 255, 255, 0.85); }
+
+.voz-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 30px; }
+.voz-card { border: 1px solid #ece2e2; border-left: 3px solid var(--p-blue, #E1000F); border-radius: 4px; padding: 24px 26px; background: #fff; }
+.voz-card .vz-tag { font-size: 0.62rem; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 800; color: #a37b3a; margin-bottom: 10px; }
+.voz-card h4 { margin: 0 0 10px; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.4px; color: #241c1c; }
+.voz-card p { margin: 0; font-size: 0.88rem; line-height: 1.7; color: #5c5050; }
+.voz-card p + p { margin-top: 10px; }
+@media (max-width: 900px) { .voz-wrap { grid-template-columns: 1fr; } }
+.foot { background: linear-gradient(140deg, var(--p-graddark), var(--p-blue) 60%, var(--p-aqua)); color: white; padding: 80px 0 40px; margin-top: 65px; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; }
+.foot-in { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+.foot-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; padding-bottom: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.foot-brand { font-size: 2.9rem; font-weight: 900; letter-spacing: -1.5px; line-height: 1; margin: 0 0 14px; }
+.foot-brand .accent { background: linear-gradient(90deg, #ffffff, var(--p-mint)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.foot-brand-sub { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); font-weight: 600; }
+.foot-col h6 { font-size: 0.66rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p-fresh); font-weight: 800; margin: 0 0 16px; }
+.foot-col p { font-size: 0.86rem; line-height: 1.65; color: rgba(255, 255, 255, 0.72); margin: 0 0 8px; }
+.foot-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; font-size: 0.67rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.42); font-weight: 600; }
+
+.carousel { max-width: 780px; margin: 0 auto 26px; }
+.car-row { display: flex; align-items: center; justify-content: center; height: 440px; }
+.car-side { width: 110px; height: 84%; flex-shrink: 0; border-radius: 4px; overflow: hidden; filter: blur(4px); opacity: 0.5; transform: scale(0.94); cursor: pointer; transition: filter .3s ease, opacity .3s ease, transform .3s ease; background: var(--p-navy); }
+.car-side:hover { opacity: 0.75; }
+.car-side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.car-side.left { mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0)); -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0)); margin-right: -18px; }
+.car-side.right { mask-image: linear-gradient(to right, rgba(0,0,0,1) 30%, rgba(0,0,0,0)); -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 30%, rgba(0,0,0,0)); margin-left: -18px; }
+.car-stage { position: relative; width: 340px; max-width: 56vw; height: 100%; flex-shrink: 0; background: var(--p-navy); border-radius: 4px; overflow: hidden; cursor: pointer; box-shadow: 0 15px 35px rgba(122,0,0,0.22); z-index: 2; }
+.car-stage img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity 0.25s ease; }
+.car-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.9); color: var(--p-navy); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
+.car-nav:hover { background: #fff; }
+.car-nav.prev { left: 12px; } .car-nav.next { right: 12px; }
+.car-counter { position: absolute; bottom: 12px; right: 14px; background: rgba(36,28,28,0.6); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+.car-caption { text-align: center; padding: 14px 10px 2px; }
+.car-caption #carPdv { font-size: 1rem; font-weight: 800; color: var(--p-navy); }
+.car-caption #carMeta { font-size: 0.78rem; color: var(--p-gray); margin-top: 3px; }
+
+@media (max-width: 1024px) {
+    .exec-grid, .strat-grid, .chart-split, .func-wrap { grid-template-columns: 1fr; }
+    .table-wrapper, .foot-top { grid-template-columns: 1fr; }
+    .spotlight { grid-template-columns: 1fr 1fr; }
+    .sp-stat { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 20px; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero-topbar { display: none; }
+}
+@media (max-width: 640px) { .car-nav { width: 36px; height: 36px; } .car-side { display: none; } .car-stage { max-width: 88vw; } }
+.carousel{max-width:780px;margin:0 auto 40px}
+.car-row{display:flex;align-items:center;justify-content:center;height:440px}
+.car-side{width:110px;height:84%;flex-shrink:0;border-radius:4px;overflow:hidden;filter:blur(4px);opacity:.5;transform:scale(.94);cursor:pointer;transition:filter .3s ease,opacity .3s ease,transform .3s ease;background:var(--p-navy)}
+.car-side:hover{opacity:.75}
+.car-side img{width:100%;height:100%;object-fit:cover;display:block}
+.car-side.left{mask-image:linear-gradient(to left,rgba(0,0,0,1) 30%,rgba(0,0,0,0));-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,1) 30%,rgba(0,0,0,0));margin-right:-18px}
+.car-side.right{mask-image:linear-gradient(to right,rgba(0,0,0,1) 30%,rgba(0,0,0,0));-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,1) 30%,rgba(0,0,0,0));margin-left:-18px}
+.car-stage{position:relative;width:340px;max-width:56vw;height:100%;flex-shrink:0;background:var(--p-navy);border-radius:4px;overflow:hidden;cursor:pointer;box-shadow:0 15px 35px rgba(11,37,69,.22);z-index:2}
+.car-stage img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .25s ease}
+.car-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--p-navy);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.car-nav:hover{background:#fff}.car-nav.prev{left:12px}.car-nav.next{right:12px}
+.car-counter{position:absolute;bottom:12px;right:14px;background:rgba(11,37,69,.65);color:#fff;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.5px}
+.car-caption{text-align:center;padding:14px 10px 2px}
+#carPdv{font-size:1rem;font-weight:800;color:var(--p-navy)}#carMeta{font-size:.78rem;color:var(--p-gray);margin-top:3px}
+@media(max-width:640px){.car-nav{width:36px;height:36px}.car-side{display:none}.car-stage{max-width:88vw}}.pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:40px;max-width:900px;margin-left:auto;margin-right:auto}.pop-card{background:var(--p-white);border:1px solid var(--p-border);border-radius:4px;overflow:hidden}.pop-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--p-navy)}.pop-cap{padding:14px 16px;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;color:var(--p-gray)}.pop-cap b{display:block;font-size:1rem;letter-spacing:-.3px;text-transform:none;color:var(--p-navy);margin-top:4px}@media(max-width:640px){.pop-grid{grid-template-columns:1fr}}.vt{display:flex;gap:4px}.vt button{border:1px solid var(--p-border);background:var(--p-white);color:var(--p-gray);border-radius:4px;padding:4px 10px;cursor:pointer;font:700 .72rem 'Plus Jakarta Sans',sans-serif}.vt button.on{background:var(--p-navy);color:#fff;border-color:var(--p-navy)}
+.pie-wrap{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:30px;align-items:center}.pie-note{margin:18px 0 0;font-size:.9rem;color:var(--p-navy);line-height:1.6}@media(max-width:800px){.pie-wrap{grid-template-columns:1fr}}</style></head><body>
+<header class="hero">
+  <div class="hero-topbar">
+    <div class="brand-mark"><div class="mk">P</div><span>PQP · Intelligence</span></div>
+    <div class="meta"><div><span>Informe</span><b>X</b></div><div><span>Corte</span><b>02 Oct – 30 Nov</b></div><div><span>Alcance</span><b>Interno</b></div></div>
+  </div>
+  <div class="hero-content">
+    <div class="brand-line">Portafolio Ultrex · Barranquilla</div>
+    <h1><span class="lit">Informe de</span> <span class="accent">Actividad X</span></h1>
+    <p class="subtitle">Depósito Milena · Acumulado 02 de octubre al 30 de noviembre de 2026</p>
+    <div class="hero-facts">
+      <div><div class="n">17</div><div class="l">Jornadas</div></div>
+      <div><div class="n">5.678</div><div class="l">Uds. rotadas</div></div>
+      <div><div class="n">$7.95 M</div><div class="l">Venta</div></div>
+      <div><div class="n">$1.399</div><div class="l">Ticket por unidad</div></div>
+    </div>
+  </div>
+</header>
+<div class="container">
+<section class="exec-summary">
+  <div class="exec-head"><span class="kicker">Barranquilla · 17 jornadas: 9 de octubre y 8 de noviembre</span><h2>Los puntos del periodo</h2></div>
+  <div class="exec-grid">
+    <div class="exec-item"><div class="ico"><i class="fa-solid fa-cash-register"></i></div><div><h4>01 · Venta acumulada</h4><p><strong>$7.945.440</strong> y <strong>5.678 unidades rotadas</strong> en 17 jornadas. Mix de la venta en valor: Fibrapro 125 g 29,5% · Fibrapro 500 g 21,4% · Manzana 125 g 15,2% · Manzana 500 g 12,7% · Fibrapro 250 g 11,4% · Manzana 250 g 9,9%.</p></div></div>
+    <div class="exec-item"><div class="ico"><i class="fa-solid fa-code-compare"></i></div><div><h4>02 · Noviembre vs. octubre</h4><p>Venta promedio por jornada <strong>+29,3%</strong> ($410.797 → $531.034), unidades por jornada <strong>+30,4%</strong> (292 → 381) y ticket por unidad <strong>-0,9%</strong> ($1.406 → $1.394).</p></div></div>
+    <div class="exec-item"><div class="ico"><i class="fa-solid fa-gift"></i></div><div><h4>03 · Muestras y premios</h4><p><strong>3.987 muestras</strong> entregadas y <strong>51 kits</strong> (Kit 1: 28 · Kit 2: 23), más <strong>22 recipientes plásticos</strong>.</p></div></div>
+    <div class="exec-item"><div class="ico"><i class="fa-solid fa-store"></i></div><div><h4>04 · Impulso en mayoristas</h4><p>El 20 y el 27 de noviembre, <strong>597 unidades</strong> y <strong>$795.510</strong> en mayoristas (Surtibastos, La Nueva Clave y Motilon), con 420 muestras entregadas.</p></div></div>
+  </div>
+</section>
+
+<div class="spotlight">
+  <div class="sp-stat"><div class="sp-lbl">Venta acumulada</div><h2>$7.95<small>M</small></h2><div class="sp-sub">$7.945.440 · 5.678 uds. en 17 jornadas</div></div>
+  <div class="sp-stat"><div class="sp-lbl">Octubre</div><h2>$3.70<small>M</small></h2><div class="sp-sub">2.630 uds. · 9 jornadas</div></div>
+  <div class="sp-stat"><div class="sp-lbl">Noviembre</div><h2>$4.25<small>M</small></h2><div class="sp-sub">3.048 uds. · 8 jornadas</div></div>
+  <div class="sp-stat"><div class="sp-lbl">Mejor jornada</div><h2>$990<small>mil</small></h2><div class="sp-sub">3 nov · 750 uds.</div></div>
+  <div class="sp-stat"><div class="sp-lbl">Ticket promedio por unidad</div><h2>$1.399</h2><div class="sp-sub">$1.406 octubre · $1.394 noviembre</div></div>
+</div>
+
+<div class="section-hero"><div class="num">01</div><h2 class="section-title">Venta <em>registrada</em></h2></div>
+<p class="section-sub">Tendencias por jornada y por referencia en las 17 jornadas. Unidades rotadas de cada referencia valorizadas al precio de venta al cliente.</p>
+
+<div class="subsection-title">Tendencia de venta</div>
+<div class="chart-split">
+  <div class="chart-box"><div class="cb-head"><h3>Venta total por jornada</h3><div class="cb-tag">Fig. 01</div></div><p class="cb-sub">Pesos (miles).</p><div class="chart-container-sm"><canvas id="chartVD"></canvas></div></div>
+  <div class="chart-box"><div class="cb-head"><h3>Venta por referencia y jornada</h3><div class="cb-tag">Fig. 02</div></div><p class="cb-sub">Pesos (miles), apilado por referencia.</p><div class="chart-container-sm"><canvas id="chartRef"></canvas></div></div>
+</div>
+
+<div class="subsection-title">Detalle por referencia</div>
+<div class="table-container full" style="margin-bottom:26px;overflow-x:auto;">
+ <table class="table-data" style="font-size:.74rem;"><tr><th>Referencia</th><th class="num">Precio</th><th class="num">2 oct</th><th class="num">5 oct</th><th class="num">9 oct</th><th class="num">16 oct</th><th class="num">17 oct</th><th class="num">19 oct</th><th class="num">23 oct</th><th class="num">26 oct</th><th class="num">30 oct</th><th class="num">3 nov</th><th class="num">6 nov</th><th class="num">9 nov</th><th class="num">13 nov</th><th class="num">20 nov</th><th class="num">23 nov</th><th class="num">27 nov</th><th class="num">30 nov</th><th class="num">Total uds.</th><th class="num">Venta total</th><th class="num">% valor</th></tr><tr><td>Fibrapro 125 g</td><td class="num">$840</td><td class="num">320</td><td class="num">0</td><td class="num">48</td><td class="num">96</td><td class="num">60</td><td class="num">54</td><td class="num">72</td><td class="num">420</td><td class="num">108</td><td class="num">402</td><td class="num">54</td><td class="num">0</td><td class="num">186</td><td class="num">426</td><td class="num">120</td><td class="num">264</td><td class="num">156</td><td class="num">2.786</td><td class="num">$2.340.240</td><td class="num">29,5%</td></tr><tr><td>Fibrapro 250 g</td><td class="num">$2.490</td><td class="num">3</td><td class="num">33</td><td class="num">0</td><td class="num">0</td><td class="num">48</td><td class="num">12</td><td class="num">28</td><td class="num">12</td><td class="num">48</td><td class="num">102</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">67</td><td class="num">0</td><td class="num">12</td><td class="num">0</td><td class="num">365</td><td class="num">$908.850</td><td class="num">11,4%</td></tr><tr><td>Fibrapro 500 g</td><td class="num">$3.480</td><td class="num">0</td><td class="num">24</td><td class="num">12</td><td class="num">12</td><td class="num">0</td><td class="num">18</td><td class="num">0</td><td class="num">20</td><td class="num">12</td><td class="num">30</td><td class="num">12</td><td class="num">108</td><td class="num">135</td><td class="num">66</td><td class="num">38</td><td class="num">2</td><td class="num">0</td><td class="num">489</td><td class="num">$1.701.720</td><td class="num">21,4%</td></tr><tr><td>Manzana 125 g</td><td class="num">$840</td><td class="num">216</td><td class="num">72</td><td class="num">168</td><td class="num">96</td><td class="num">36</td><td class="num">78</td><td class="num">0</td><td class="num">24</td><td class="num">36</td><td class="num">162</td><td class="num">354</td><td class="num">36</td><td class="num">0</td><td class="num">48</td><td class="num">12</td><td class="num">24</td><td class="num">72</td><td class="num">1.434</td><td class="num">$1.204.560</td><td class="num">15,2%</td></tr><tr><td>Manzana 250 g</td><td class="num">$2.490</td><td class="num">15</td><td class="num">102</td><td class="num">0</td><td class="num">36</td><td class="num">0</td><td class="num">24</td><td class="num">0</td><td class="num">72</td><td class="num">0</td><td class="num">30</td><td class="num">0</td><td class="num">0</td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">12</td><td class="num">12</td><td class="num">315</td><td class="num">$784.350</td><td class="num">9,9%</td></tr><tr><td>Manzana 500 g</td><td class="num">$3.480</td><td class="num">18</td><td class="num">6</td><td class="num">12</td><td class="num">24</td><td class="num">52</td><td class="num">18</td><td class="num">1</td><td class="num">64</td><td class="num">0</td><td class="num">24</td><td class="num">6</td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">52</td><td class="num">289</td><td class="num">$1.005.720</td><td class="num">12,7%</td></tr><tr><td>Total</td><td></td><td class="num">572</td><td class="num">237</td><td class="num">240</td><td class="num">264</td><td class="num">196</td><td class="num">204</td><td class="num">101</td><td class="num">612</td><td class="num">204</td><td class="num">750</td><td class="num">426</td><td class="num">156</td><td class="num">333</td><td class="num">607</td><td class="num">170</td><td class="num">314</td><td class="num">292</td><td class="num">5.678</td><td class="num">$7.945.440</td><td class="num">100%</td></tr></table>
+</div>
+
+<div class="subsection-title">Unidades rotadas y participación por referencia</div>
+<div class="chart-split">
+  <div class="chart-box"><div class="cb-head"><h3>Unidades vendidas por fecha</h3><div class="vt"><button class="on" data-v="c">Gráfico</button><button data-v="t">Tabla</button></div></div><p class="cb-sub">Unidades.</p>
+    <div class="chart-container-sm" data-pane="c"><canvas id="chartUDS"></canvas></div><div data-pane="t" style="display:none;"><table class="table-data"><tr><th>Fecha</th><th class="num">Unidades</th><th class="num">Venta</th></tr><tr><td>2 oct</td><td class="num">572</td><td class="num">$557.700</td></tr><tr><td>5 oct</td><td class="num">237</td><td class="num">$501.030</td></tr><tr><td>9 oct</td><td class="num">240</td><td class="num">$264.960</td></tr><tr><td>16 oct</td><td class="num">264</td><td class="num">$376.200</td></tr><tr><td>17 oct</td><td class="num">196</td><td class="num">$381.120</td></tr><tr><td>19 oct</td><td class="num">204</td><td class="num">$325.800</td></tr><tr><td>23 oct</td><td class="num">101</td><td class="num">$133.680</td></tr><tr><td>26 oct</td><td class="num">612</td><td class="num">$874.440</td></tr><tr><td>30 oct</td><td class="num">204</td><td class="num">$282.240</td></tr><tr><td>3 nov</td><td class="num">750</td><td class="num">$990.360</td></tr><tr><td>6 nov</td><td class="num">426</td><td class="num">$405.360</td></tr><tr><td>9 nov</td><td class="num">156</td><td class="num">$447.840</td></tr><tr><td>13 nov</td><td class="num">333</td><td class="num">$655.920</td></tr><tr><td>20 nov</td><td class="num">607</td><td class="num">$794.670</td></tr><tr><td>23 nov</td><td class="num">170</td><td class="num">$243.120</td></tr><tr><td>27 nov</td><td class="num">314</td><td class="num">$308.640</td></tr><tr><td>30 nov</td><td class="num">292</td><td class="num">$402.360</td></tr><tr><td>Total</td><td class="num">5.678</td><td class="num">$7.945.440</td></tr></table></div></div>
+  <div class="chart-box"><div class="cb-head"><h3>Venta total por referencia</h3><div class="vt"><button class="on" data-v="c">Gráfico</button><button data-v="t">Tabla</button></div></div><p class="cb-sub">Pesos ($).</p>
+    <div class="chart-container-sm" data-pane="c"><canvas id="chartVR"></canvas></div><div data-pane="t" style="display:none;"><table class="table-data"><tr><th>Referencia</th><th class="num">Venta total</th><th class="num">% valor</th></tr><tr><td>Fibrapro 125 g</td><td class="num">$2.340.240</td><td class="num">29,5%</td></tr><tr><td>Fibrapro 500 g</td><td class="num">$1.701.720</td><td class="num">21,4%</td></tr><tr><td>Manzana 125 g</td><td class="num">$1.204.560</td><td class="num">15,2%</td></tr><tr><td>Manzana 500 g</td><td class="num">$1.005.720</td><td class="num">12,7%</td></tr><tr><td>Fibrapro 250 g</td><td class="num">$908.850</td><td class="num">11,4%</td></tr><tr><td>Manzana 250 g</td><td class="num">$784.350</td><td class="num">9,9%</td></tr><tr><td>Total</td><td class="num">$7.945.440</td><td class="num">100%</td></tr></table></div></div>
+</div>
+<div class="chart-box"><div class="cb-head"><h3>Participación en la venta por referencia</h3><div class="vt"><button class="on" data-v="c">Gráfico</button><button data-v="t">Tabla</button></div></div><p class="cb-sub">Porcentaje y valor de cada referencia.</p>
+  <div data-pane="c"><div class="pie-wrap"><div style="height:300px;position:relative;"><canvas id="chartPie"></canvas></div><div><p class="pie-note" style="margin:0;">Fibrapro 125 g y Fibrapro 500 g suman 51% de la venta. Las otras cuatro referencias quedan entre 10% y 15% cada una.</p></div></div></div>
+  <div data-pane="t" style="display:none;"><table class="table-data"><tr><th>Referencia</th><th class="num">Venta total</th><th class="num">% valor</th></tr><tr><td>Fibrapro 125 g</td><td class="num">$2.340.240</td><td class="num">29,5%</td></tr><tr><td>Fibrapro 500 g</td><td class="num">$1.701.720</td><td class="num">21,4%</td></tr><tr><td>Manzana 125 g</td><td class="num">$1.204.560</td><td class="num">15,2%</td></tr><tr><td>Manzana 500 g</td><td class="num">$1.005.720</td><td class="num">12,7%</td></tr><tr><td>Fibrapro 250 g</td><td class="num">$908.850</td><td class="num">11,4%</td></tr><tr><td>Manzana 250 g</td><td class="num">$784.350</td><td class="num">9,9%</td></tr><tr><td>Total</td><td class="num">$7.945.440</td><td class="num">100%</td></tr></table></div></div>
+
+<div class="subsection-title">Análisis con el precio como variable</div>
+<div class="table-container full" style="margin-bottom:26px;">
+ <h3>Mezcla y ticket promedio por jornada</h3>
+ <table class="table-data"><tr><th>Jornada</th><th class="num">Unidades</th><th class="num">Venta $</th><th class="num">Ticket por unidad</th><th class="num">% uds. 125 g</th><th class="num">% uds. 250 g</th><th class="num">% valor 250 g</th></tr><tr><td>2 oct</td><td class="num">572</td><td class="num">$557.700</td><td class="num">$975</td><td class="num">94%</td><td class="num">3%</td><td class="num">8%</td></tr><tr><td>5 oct</td><td class="num">237</td><td class="num">$501.030</td><td class="num">$2.114</td><td class="num">30%</td><td class="num">57%</td><td class="num">67%</td></tr><tr><td>9 oct</td><td class="num">240</td><td class="num">$264.960</td><td class="num">$1.104</td><td class="num">90%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>16 oct</td><td class="num">264</td><td class="num">$376.200</td><td class="num">$1.425</td><td class="num">73%</td><td class="num">14%</td><td class="num">24%</td></tr><tr><td>17 oct</td><td class="num">196</td><td class="num">$381.120</td><td class="num">$1.944</td><td class="num">49%</td><td class="num">24%</td><td class="num">31%</td></tr><tr><td>19 oct</td><td class="num">204</td><td class="num">$325.800</td><td class="num">$1.597</td><td class="num">65%</td><td class="num">18%</td><td class="num">28%</td></tr><tr><td>23 oct</td><td class="num">101</td><td class="num">$133.680</td><td class="num">$1.324</td><td class="num">71%</td><td class="num">28%</td><td class="num">52%</td></tr><tr><td>26 oct</td><td class="num">612</td><td class="num">$874.440</td><td class="num">$1.429</td><td class="num">73%</td><td class="num">14%</td><td class="num">24%</td></tr><tr><td>30 oct</td><td class="num">204</td><td class="num">$282.240</td><td class="num">$1.384</td><td class="num">71%</td><td class="num">24%</td><td class="num">42%</td></tr><tr><td>3 nov</td><td class="num">750</td><td class="num">$990.360</td><td class="num">$1.320</td><td class="num">75%</td><td class="num">18%</td><td class="num">33%</td></tr><tr><td>6 nov</td><td class="num">426</td><td class="num">$405.360</td><td class="num">$952</td><td class="num">96%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>9 nov</td><td class="num">156</td><td class="num">$447.840</td><td class="num">$2.871</td><td class="num">23%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>13 nov</td><td class="num">333</td><td class="num">$655.920</td><td class="num">$1.970</td><td class="num">56%</td><td class="num">4%</td><td class="num">5%</td></tr><tr><td>20 nov</td><td class="num">607</td><td class="num">$794.670</td><td class="num">$1.309</td><td class="num">78%</td><td class="num">11%</td><td class="num">21%</td></tr><tr><td>23 nov</td><td class="num">170</td><td class="num">$243.120</td><td class="num">$1.430</td><td class="num">78%</td><td class="num">0%</td><td class="num">0%</td></tr><tr><td>27 nov</td><td class="num">314</td><td class="num">$308.640</td><td class="num">$983</td><td class="num">92%</td><td class="num">8%</td><td class="num">19%</td></tr><tr><td>30 nov</td><td class="num">292</td><td class="num">$402.360</td><td class="num">$1.378</td><td class="num">78%</td><td class="num">4%</td><td class="num">7%</td></tr></table>
+</div>
+<div class="table-wrapper">
+ <div class="table-container"><h3>Efecto volumen vs. efecto precio/mezcla</h3><p class="tbl-sub">Cambio en la venta en pesos entre jornadas consecutivas.</p>
+  <table class="table-data"><tr><th>Tramo</th><th class="num">Δ venta</th><th class="num">Efecto volumen</th><th class="num">Efecto precio/mezcla</th></tr><tr><td>2 oct → 5 oct</td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$56.670</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$326.625</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$269.955</span></td></tr><tr><td>5 oct → 9 oct</td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$236.070</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$6.342</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$242.412</span></td></tr><tr><td>9 oct → 16 oct</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$111.240</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$26.496</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$84.744</span></td></tr><tr><td>16 oct → 17 oct</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$4.920</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$96.900</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$101.820</span></td></tr><tr><td>17 oct → 19 oct</td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$55.320</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$15.556</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$70.876</span></td></tr><tr><td>19 oct → 23 oct</td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$192.120</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$164.497</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$27.623</span></td></tr><tr><td>23 oct → 26 oct</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$740.760</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$676.341</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$64.419</span></td></tr><tr><td>26 oct → 30 oct</td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$592.200</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$582.960</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$9.240</span></td></tr><tr><td>30 oct → 3 nov</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$708.120</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$755.407</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$47.287</span></td></tr><tr><td>3 nov → 6 nov</td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$585.000</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$427.836</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$157.164</span></td></tr><tr><td>6 nov → 9 nov</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$42.480</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$256.918</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$299.398</span></td></tr><tr><td>9 nov → 13 nov</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$208.080</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$508.126</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$300.046</span></td></tr><tr><td>13 nov → 20 nov</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$138.750</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$539.706</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$400.956</span></td></tr><tr><td>20 nov → 23 nov</td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$551.550</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$572.110</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$20.560</span></td></tr><tr><td>23 nov → 27 nov</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$65.520</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$205.937</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$140.417</span></td></tr><tr><td>27 nov → 30 nov</td><td class="num"><span style="color:var(--p-green);font-weight:800;">$93.720</span></td><td class="num"><span style="color:var(--p-red);font-weight:800;">-$21.624</span></td><td class="num"><span style="color:var(--p-green);font-weight:800;">$115.344</span></td></tr></table></div>
+ <div class="table-container"><h3>Escalera de precios por formato</h3><p class="tbl-sub">Peso de cada tamaño en las 17 jornadas.</p>
+  <table class="table-data"><tr><th>Formato</th><th class="num">Precio</th><th class="num">$ por gramo</th><th class="num">% uds.</th><th class="num">% valor</th></tr><tr><td>125 g</td><td class="num">$840</td><td class="num">$6,72</td><td class="num">74%</td><td class="num">45%</td></tr><tr><td>250 g</td><td class="num">$2.490</td><td class="num">$9,96</td><td class="num">12%</td><td class="num">21%</td></tr><tr><td>500 g</td><td class="num">$3.480</td><td class="num">$6,96</td><td class="num">14%</td><td class="num">34%</td></tr></table></div>
+</div>
+
+<div class="section-hero"><div class="num">02</div><h2 class="section-title">Comparativo <em>octubre vs. noviembre</em></h2></div>
+<p class="section-sub">Octubre (9 jornadas: 2, 5, 9, 16, 17, 19, 23, 26 y 30) frente a noviembre (8 jornadas: 3, 6, 9, 13, 20, 23, 27 y 30). La variación se calcula por jornada.</p>
+<div class="chart-split">
+  <div class="chart-box"><div class="cb-head"><h3>Ticket promedio por unidad</h3><div class="cb-tag">Fig. 03</div></div><p class="cb-sub">Pesos por unidad vendida en cada jornada.</p><div class="chart-container-sm"><canvas id="chartTick"></canvas></div></div>
+  <div class="table-container"><h3>Octubre vs. noviembre</h3><p class="tbl-sub">Totales de cada mes y variación por jornada.</p>
+   <table class="table-data"><tr><th>Indicador</th><th class="num">Octubre</th><th class="num">Noviembre</th><th class="num">Variación</th></tr><tr><td>Jornadas</td><td class="num">9</td><td class="num">8</td><td class="num">—</td></tr><tr><td>Unidades vendidas</td><td class="num">2.630</td><td class="num">3.048</td><td class="num">—</td></tr><tr><td>Unidades promedio por jornada</td><td class="num">292</td><td class="num">381</td><td class="num">+30,4%</td></tr><tr><td>Venta total</td><td class="num">$3.697.170</td><td class="num">$4.248.270</td><td class="num">—</td></tr><tr><td>Venta promedio por jornada</td><td class="num">$410.797</td><td class="num">$531.034</td><td class="num">+29,3%</td></tr><tr><td>Ticket promedio por unidad</td><td class="num">$1.406</td><td class="num">$1.394</td><td class="num">-0,9%</td></tr><tr><td>% de unidades en 125 g</td><td class="num">72%</td><td class="num">76%</td><td class="num">+4 pts</td></tr><tr><td>% de unidades en 250 g</td><td class="num">16%</td><td class="num">8%</td><td class="num">-8 pts</td></tr><tr><td>% de unidades en 500 g</td><td class="num">11%</td><td class="num">16%</td><td class="num">+5 pts</td></tr><tr><td>% del valor en 500 g</td><td class="num">28%</td><td class="num">40%</td><td class="num">+12 pts</td></tr></table></div>
+</div>
+
+<div class="section-hero"><div class="num">03</div><h2 class="section-title">Tendencia de <em>inventario</em></h2></div>
+<p class="section-sub">Apertura y cierre de cada jornada, en unidades, según el kardex de las jornadas del 2 de octubre al 27 de noviembre.</p>
+<div class="chart-split">
+  <div class="chart-box"><div class="cb-head"><h3>Inventario total</h3><div class="cb-tag">Fig. 04</div></div><p class="cb-sub">Apertura y cierre de cada jornada (unidades).</p><div class="chart-container-sm"><canvas id="chartInvT"></canvas></div></div>
+  <div class="chart-box"><div class="cb-head"><h3>Inventario de cierre por referencia</h3><div class="cb-tag">Fig. 05</div></div><p class="cb-sub">Unidades al cierre de cada jornada.</p><div class="chart-container-sm"><canvas id="chartInvR"></canvas></div></div>
+</div>
+
+<div class="section-hero"><div class="num">04</div><h2 class="section-title">Muestras <em>y premios</em></h2></div>
+<p class="section-sub">Muestras y kits entregados, en las 17 jornadas. El 19 de octubre participó solo Daniela, quien entregó las 40 muestras y los obsequios de la jornada.</p>
+<div class="kpi-row" style="grid-template-columns:repeat(4,1fr);">
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-gift"></i></div><div class="k-lbl">Muestras entregadas</div><h3>3.987</h3><div class="k-note">Total de las 17 jornadas.</div></div>
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-spray-can-sparkles"></i></div><div class="k-lbl">Kit 1</div><h3>28</h3><div class="k-note">Desengrasante y lavalozas.</div></div>
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-jar"></i></div><div class="k-lbl">Kit 2</div><h3>23</h3><div class="k-note">Detergente en polvo 120 g + líquido 110 g + suavizante 120 g.</div></div>
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-box-open"></i></div><div class="k-lbl">Recipientes plásticos</div><h3>22</h3><div class="k-note">Entregados como premio; el 19 de octubre se entregaron 9 y el 23, 4.</div></div>
+</div>
+<div class="table-container full" style="margin-bottom:26px;"><h3>Anotación · 23 de octubre</h3>
+ <p class="tbl-sub" style="margin:0;">El 23 de octubre se realizó un repaso con la vendedora, quien reforzó la entrega de muestras durante toda la jornada, lo que apalancó la cifra de muestreo de ese día: 960 muestras entregadas, 480 por cada ayudante.</p></div>
+<div class="chart-split">
+ <div class="chart-box"><div class="cb-head"><h3>Muestras entregadas por jornada</h3><div class="cb-tag">Fig. 06</div></div><p class="cb-sub">Unidades por día.</p><div class="chart-container-sm"><canvas id="chartM"></canvas></div></div>
+ <div class="table-container"><h3>Premios entregados</h3><p class="tbl-sub">Por kit y jornada.</p>
+ <table class="table-data"><tr><th>Premio</th><th>Jornada</th><th class="num">Uds.</th></tr><tr><td>Kit 1 · Desengrasante + lavalozas</td><td>2 al 9 oct</td><td class="num">14</td></tr><tr><td>Kit 1 · Desengrasante + lavalozas</td><td>23 oct</td><td class="num">3</td></tr><tr><td>Kit 1 · Desengrasante + lavalozas</td><td>30 oct</td><td class="num">2</td></tr><tr><td>Kit 1 · Desengrasante + lavalozas</td><td>3 nov</td><td class="num">9</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>5 oct</td><td class="num">6</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>9 oct</td><td class="num">2</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>16 oct</td><td class="num">3</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>17 oct</td><td class="num">2</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>23 oct</td><td class="num">1</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>26 oct</td><td class="num">3</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>30 oct</td><td class="num">2</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>6 nov</td><td class="num">3</td></tr><tr><td>Kit 2 · Detergente en polvo 120 g + líquido 110 g + suavizante 120 g</td><td>20 nov</td><td class="num">1</td></tr><tr><td>Recipiente plástico</td><td>16 oct</td><td class="num">2</td></tr><tr><td>Recipiente plástico</td><td>19 oct</td><td class="num">9</td></tr><tr><td>Recipiente plástico</td><td>23 oct</td><td class="num">4</td></tr><tr><td>Recipiente plástico</td><td>30 oct</td><td class="num">1</td></tr><tr><td>Recipiente plástico</td><td>3 nov</td><td class="num">3</td></tr><tr><td>Recipiente plástico</td><td>13 nov</td><td class="num">2</td></tr><tr><td>Recipiente plástico</td><td>20 nov</td><td class="num">1</td></tr><tr><td>Total</td><td></td><td class="num">73</td></tr></table></div>
+</div>
+
+<div class="section-hero"><div class="num">05</div><h2 class="section-title">Impulso <em>en mayoristas</em></h2></div>
+<p class="section-sub">El viernes 20 de noviembre el equipo de volanteo dedicó la mitad del tiempo a hacer impulso en tres mayoristas con producto codificado: Surtibastos, La Nueva Clave y Motilon. En ellos se hizo venta y entrega de muestras. El 27 de noviembre la visita se repitió en Surtibastos y La Nueva Clave.</p>
+<div class="kpi-row" style="grid-template-columns:repeat(4,1fr);">
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-store"></i></div><div class="k-lbl">Mayoristas visitados</div><h3>3</h3><div class="k-note">Surtibastos, La Nueva Clave y Motilon, en 2 jornadas.</div></div>
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-boxes-stacked"></i></div><div class="k-lbl">Unidades rotadas</div><h3>597</h3><div class="k-note">439 el 20 nov (72% de la jornada) y 158 el 27 nov (50%).</div></div>
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-sack-dollar"></i></div><div class="k-lbl">Venta en mayoristas</div><h3>$795.510</h3><div class="k-note">$637.710 el 20 nov y $157.800 el 27 nov.</div></div>
+  <div class="kpi-card"><div class="k-ico"><i class="fa-solid fa-gift"></i></div><div class="k-lbl">Muestras entregadas</div><h3>420</h3><div class="k-note">20 nov: 300 (Surtibastos 140, La Nueva Clave 100, Motilon 60). 27 nov: 120 (Surtibastos 60, La Nueva Clave 60).</div></div>
+</div>
+<div class="chart-split">
+  <div class="chart-box"><div class="cb-head"><h3>Unidades rotadas por mayorista</h3><div class="cb-tag">Fig. 07</div></div><p class="cb-sub">Unidades del 20 y el 27 de noviembre.</p><div class="chart-container-sm"><canvas id="chartMay"></canvas></div></div>
+  <div class="table-container"><h3>Inventario y rotación por mayorista</h3><p class="tbl-sub">Inventario inicial y final de cada visita, en unidades.</p>
+  <table class="table-data" style="font-size:.74rem;"><tr><th>Jornada</th><th>Cliente</th><th>Referencia</th><th class="num">Inv. inicial</th><th class="num">Inv. final</th><th class="num">Rotación</th><th class="num">Venta $</th></tr><tr><td>20 nov</td><td>Surtibastos</td><td>Fibrapro 125 g</td><td class="num">960</td><td class="num">660</td><td class="num">300</td><td class="num">$252.000</td></tr><tr><td>20 nov</td><td>Surtibastos</td><td>Fibrapro 250 g</td><td class="num">480</td><td class="num">420</td><td class="num">60</td><td class="num">$149.400</td></tr><tr><td>20 nov</td><td>Surtibastos</td><td>Fibrapro 500 g</td><td class="num">278</td><td class="num">218</td><td class="num">60</td><td class="num">$208.800</td></tr><tr style="font-weight:800;"><td>20 nov</td><td>Total Surtibastos</td><td></td><td></td><td></td><td class="num">420</td><td class="num">$610.200</td></tr><tr><td>20 nov</td><td>La Nueva Clave</td><td>Fibrapro 125 g</td><td class="num">576</td><td class="num">576</td><td class="num">0</td><td class="num">$0</td></tr><tr><td>20 nov</td><td>La Nueva Clave</td><td>Fibrapro 250 g</td><td class="num">384</td><td class="num">384</td><td class="num">0</td><td class="num">$0</td></tr><tr><td>20 nov</td><td>La Nueva Clave</td><td>Fibrapro 500 g</td><td class="num">384</td><td class="num">384</td><td class="num">0</td><td class="num">$0</td></tr><tr style="font-weight:800;"><td>20 nov</td><td>Total La Nueva Clave</td><td></td><td></td><td></td><td class="num">0</td><td class="num">$0</td></tr><tr><td>20 nov</td><td>Motilon</td><td>Fibrapro 125 g</td><td class="num">288</td><td class="num">276</td><td class="num">12</td><td class="num">$10.080</td></tr><tr><td>20 nov</td><td>Motilon</td><td>Fibrapro 250 g</td><td class="num">138</td><td class="num">131</td><td class="num">7</td><td class="num">$17.430</td></tr><tr style="font-weight:800;"><td>20 nov</td><td>Total Motilon</td><td></td><td></td><td></td><td class="num">19</td><td class="num">$27.510</td></tr><tr style="font-weight:800;"><td>Total 20 nov</td><td></td><td></td><td></td><td></td><td class="num">439</td><td class="num">$637.710</td></tr><tr><td>27 nov</td><td>Surtibastos</td><td>Fibrapro 125 g</td><td class="num">588</td><td class="num">444</td><td class="num">144</td><td class="num">$120.960</td></tr><tr><td>27 nov</td><td>Surtibastos</td><td>Fibrapro 250 g</td><td class="num">432</td><td class="num">420</td><td class="num">12</td><td class="num">$29.880</td></tr><tr><td>27 nov</td><td>Surtibastos</td><td>Fibrapro 500 g</td><td class="num">198</td><td class="num">196</td><td class="num">2</td><td class="num">$6.960</td></tr><tr style="font-weight:800;"><td>27 nov</td><td>Total Surtibastos</td><td></td><td></td><td></td><td class="num">158</td><td class="num">$157.800</td></tr><tr><td>27 nov</td><td>La Nueva Clave</td><td>Fibrapro 125 g</td><td class="num">576</td><td class="num">576</td><td class="num">0</td><td class="num">$0</td></tr><tr><td>27 nov</td><td>La Nueva Clave</td><td>Fibrapro 250 g</td><td class="num">96</td><td class="num">96</td><td class="num">0</td><td class="num">$0</td></tr><tr><td>27 nov</td><td>La Nueva Clave</td><td>Fibrapro 500 g</td><td class="num">240</td><td class="num">240</td><td class="num">0</td><td class="num">$0</td></tr><tr style="font-weight:800;"><td>27 nov</td><td>Total La Nueva Clave</td><td></td><td></td><td></td><td class="num">0</td><td class="num">$0</td></tr><tr style="font-weight:800;"><td>Total 27 nov</td><td></td><td></td><td></td><td></td><td class="num">158</td><td class="num">$157.800</td></tr><tr style="font-weight:800;"><td>Total mayoristas</td><td></td><td></td><td></td><td></td><td class="num">597</td><td class="num">$795.510</td></tr></table></div>
+</div>
+<div class="table-container full" style="margin-bottom:26px;"><h3>Lectura de las visitas</h3>
+ <p class="tbl-sub" style="margin:0;">20 de noviembre: Surtibastos rotó 420 unidades ($610.200): 300 de 125 g, 60 de 250 g y 60 de 500 g. En La Nueva Clave el inventario fue de 1.344 unidades (6 pacas de 125 g, 4 de 250 g y 4 de 500 g), sin rotación. Motilon rotó 19 unidades ($27.510): 12 de 125 g y 7 de 250 g. 27 de noviembre: Surtibastos rotó 158 unidades ($157.800): 144 de 125 g, 12 de 250 g y 2 de 500 g; La Nueva Clave mantuvo 912 unidades en inventario, sin rotación. En las dos jornadas, Surtibastos aportó 578 de las 597 unidades rotadas en mayoristas.</p></div>
+<div class="section-hero"><div class="num">06</div><h2 class="section-title">Material <em>POP</em></h2></div>
+<p class="section-sub">Registro fotográfico del colgado de material POP en los puntos de venta.</p>
+<div class="pop-grid"><div class="pop-card"><img src="https://lh3.googleusercontent.com/d/1aqrl0UwyPAi4_Le7uGWr_XutfqGTXHbo=w1200" alt="Material POP 1" referrerpolicy="no-referrer" loading="lazy"><div class="pop-cap">Instalado<b>Material POP colgado</b></div></div><div class="pop-card"><img src="https://lh3.googleusercontent.com/d/1s2ZWO2NKs3Bqkpco9yk8aCOh79UYfYQt=w1200" alt="Material POP 2" referrerpolicy="no-referrer" loading="lazy"><div class="pop-cap">Colgado<b>Colocación del material POP</b></div></div><div class="pop-card"><img src="https://lh3.googleusercontent.com/d/1TgeO-gfaNmXN1Er2DHMOlUPIAYRQk1K5=w1200" alt="Material POP 3" referrerpolicy="no-referrer" loading="lazy"><div class="pop-cap">Colgado<b>Colocación del material POP</b></div></div><div class="pop-card"><img src="https://lh3.googleusercontent.com/d/1BtmPNvd5V3VX8KMbBSknjeg1RaDYdftt=w1200" alt="Material POP 4" referrerpolicy="no-referrer" loading="lazy"><div class="pop-cap">Colgado<b>Colocación del material POP</b></div></div></div>
+
+<div class="section-hero"><div class="num">07</div><h2 class="section-title">Evidencia <em>fotográfica</em></h2></div>
+<p class="section-sub">Registro fotográfico del impulso en mayoristas del 20 y el 27 de noviembre. Va rotando solo, o dale clic para pasar a la siguiente.</p>
+<div class="carousel">
+  <div class="car-row">
+    <div class="car-side left" id="carSideLeft"><img id="carImgPrev" src="" alt="" referrerpolicy="no-referrer"></div>
+    <div class="car-stage" id="carStage">
+      <button class="car-nav prev" id="carPrev" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+      <img id="carImg" src="" alt="" referrerpolicy="no-referrer">
+      <button class="car-nav next" id="carNext" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+      <div class="car-counter" id="carCounter"></div>
+    </div>
+    <div class="car-side right" id="carSideRight"><img id="carImgNext" src="" alt="" referrerpolicy="no-referrer"></div>
+  </div>
+  <div class="car-caption"><div id="carPdv"></div><div id="carMeta"></div></div>
+</div>
+
+<div class="strategy-box">
+  <div class="kick">Cierre del periodo</div>
+  <h3>Conclusiones y recomendaciones</h3>
+  <p class="sub">Lectura de la venta, la mezcla y el precio de las 17 jornadas.</p>
+  <div class="strat-grid"><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-sack-dollar"></i></span>01 · Venta acumulada de 17 jornadas</h6><p>Entre el 2 de octubre y el 30 de noviembre se vendieron 5.678 unidades por $7.945.440: $467.379 y 334 unidades en promedio por jornada. La mejor jornada fue el 3 nov ($990.360) y la de menor venta el 23 oct ($133.680).</p></div><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-arrow-trend-up"></i></span>02 · Noviembre promedia más venta por jornada</h6><p>Las 8 jornadas de noviembre venden $4.248.270 ($531.034 por jornada) frente a $410.797 por jornada en octubre (+29,3%), con 381 unidades por jornada contra 292 (+30,4%). El ticket por unidad pasa de $1.406 a $1.394 (-0,9%).</p></div><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-scale-balanced"></i></span>03 · Mezcla por formato en noviembre</h6><p>En noviembre el 125 g representa 76% de las unidades (octubre: 72%) y el 500 g 40% del valor (octubre: 28%). El 250 g pesa 14% del valor (octubre: 29%).</p></div><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-chart-simple"></i></span>04 · Fibrapro 125 g, la de mayor valor</h6><p>Fibrapro 125 g aporta 29,5% del valor acumulado ($2.340.240 en 2.786 uds.). Manzana 250 g es la de menor valor ($784.350, 315 uds.).</p></div><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-people-group"></i></span>05 · Lunes enfocados en telefonistas</h6><p>Los lunes se están enfocando en el tema de telefonistas, ya que se percibe una baja rotación o venta los días viernes. Los viernes 6, 13, 20 y 27 de noviembre rotaron 426, 333, 607 y 314 unidades ($405.360, $655.920, $794.670 y $308.640); los lunes 9, 23 y 30, 156, 170 y 292 unidades ($447.840, $243.120 y $402.360).</p></div><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-tag"></i></span>06 · El 250 g, palanca de ticket</h6><p>El 250 g es la palanca de ticket. Generó el 67% del valor el 5 de octubre y no vendió ninguna unidad el 9, con 531 y 586 uds disponibles.</p></div><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-store"></i></span>07 · Impulso en mayoristas el 20 y el 27 de noviembre</h6><p>En los mayoristas rotaron 597 unidades ($795.510): 439 el 20 de noviembre, cuando el equipo de volanteo dedicó la mitad del tiempo a tres clientes con producto codificado (72% de las unidades de la jornada), y 158 el 27 (50%). Surtibastos rotó 578 unidades y se entregaron 420 muestras.</p></div><div class="strat-item"><h6><span class="st-ico"><i class="fa-solid fa-route"></i></span>08 · Rutas, codificación e incentivos</h6><p>Optimizar las rutas los días de mayor tráfico con impulso más el sampling. Visitar clientes de la zona con el distribuidor de apoyo para codificación. Incluir al telefonista en dinámicas y pago de incentivos.</p></div></div>
+</div>
+</div>
+
+<footer class="foot"><div class="foot-in">
+ <div class="foot-top">
+  <div><div class="foot-brand">PQP<span class="accent">·</span>Intelligence</div><div class="foot-brand-sub">Ruta Mercaderismo · Portafolio Ultrex</div></div>
+  <div class="foot-col"><h6>Cobertura</h6><p>Barranquilla · Depósito Milena.</p><p>17 jornadas entre el 2 de octubre y el 30 de noviembre.</p></div>
+  <div class="foot-col"><h6>Metodología</h6><p>Captura en campo con módulos digitales. Cifras tomadas del archivo "Data Actividad PQP Barranquillita" y de su hoja de análisis y kardex.</p><p>Venta = unidades rotadas × precio de venta al cliente.</p></div>
+  <div class="foot-col"><h6>Alcance</h6><p>Informe interno · cifras consolidadas por jornada.</p></div>
+ </div>
+ <div class="foot-bottom"><span>PQP · Todos los derechos reservados</span><span>Informe X · 17 jornadas · 1 PDV · 5.678 uds.</span><span>Periodo · 02 de octubre al 30 de noviembre de 2026</span></div>
+</div></footer>
+
+<script>
+Chart.register(ChartDataLabels);
+const NAVY='#0b2545',BLUE='#1d4e89',SKY='#2e86ab',AQUA='#52b6c9',MINT='#7ec8b1',FRESH='#a8dadc',SLATE='#64748b';
+const font={family:'Plus Jakarta Sans',weight:'600',size:11};
+const axisGrid={grid:{color:'#eef2f6',drawTicks:false},ticks:{color:SLATE,font,padding:8},border:{display:false}};
+const axisPlain={grid:{display:false,drawTicks:false},ticks:{color:SLATE,font,padding:8},border:{display:false}};
+const D={"vd": [557700, 501030, 264960, 376200, 381120, 325800, 133680, 874440, 282240, 990360, 405360, 447840, 655920, 794670, 243120, 308640, 402360], "tu": [572, 237, 240, 264, 196, 204, 101, 612, 204, 750, 426, 156, 333, 607, 170, 314, 292], "refLab": ["Fibrapro 125 g", "Fibrapro 250 g", "Fibrapro 500 g", "Manzana 125 g", "Manzana 250 g", "Manzana 500 g"], "refV": [[268800, 0, 40320, 80640, 50400, 45360, 60480, 352800, 90720, 337680, 45360, 0, 156240, 357840, 100800, 221760, 131040], [7470, 82170, 0, 0, 119520, 29880, 69720, 29880, 119520, 253980, 0, 0, 0, 166830, 0, 29880, 0], [0, 83520, 41760, 41760, 0, 62640, 0, 69600, 41760, 104400, 41760, 375840, 469800, 229680, 132240, 6960, 0], [181440, 60480, 141120, 80640, 30240, 65520, 0, 20160, 30240, 136080, 297360, 30240, 0, 40320, 10080, 20160, 60480], [37350, 253980, 0, 89640, 0, 59760, 0, 179280, 0, 74700, 0, 0, 29880, 0, 0, 29880, 29880], [62640, 20880, 41760, 83520, 180960, 62640, 3480, 222720, 0, 83520, 20880, 41760, 0, 0, 0, 0, 180960]], "tick": [975, 2114, 1104, 1425, 1944, 1597, 1324, 1429, 1384, 1320, 952, 2871, 1970, 1309, 1430, 983, 1378], "mTot": [256, 283, 185, 243, 240, 40, 960, 50, 410, 120, 240, 30, 510, 300, null, 120, null], "invTot": [5097, 4525, 4081, 3832, 3030, 4485, 3909, 3645, 3569, 3373, 3287, 3083, 2419, 2318, 2178, 1631, 1411, 1363, 6113, 5363, 5033, 4607, 4417, 4261, 3867, 3534, 2760, 2592, 2360, 2190, 7195, 7039], "invRef": {"Fibrapro 125 g": [181, -71, 1647, 1371, 1299, 1221, 579, 99, 0, 2217, 2007, 1857, 1399, 1046, 782, 4748], "Fibrapro 250 g": [765, 714, 586, 586, 478, 466, 390, 378, 289, 169, 133, 115, 115, 115, 103, 655], "Fibrapro 500 g": [733, 709, 626, 596, 592, 572, 538, 512, 476, 444, 402, 284, 197, 296, 206, 406], "Manzana 125 g": [1269, 1035, 501, 177, 141, 27, 27, 0, 0, 1545, 1167, 1131, 963, 369, 333, 291], "Manzana 250 g": [921, 807, 531, 435, 435, 399, 399, 327, 303, 735, 663, 663, 651, 639, 639, 612], "Manzana 500 g": [656, 638, 594, 480, 428, 398, 385, 315, 295, 253, 235, 211, 209, 127, 127, 327]}, "ovLab": ["Fibrapro 125 g", "Fibrapro 500 g", "Manzana 125 g", "Manzana 500 g", "Fibrapro 250 g", "Manzana 250 g"], "ovV": [2340240, 1701720, 1204560, 1005720, 908850, 784350], "ovPie": ["Fibrapro 125 g \u00b7 29,5% \u00b7 $2.340.240", "Fibrapro 500 g \u00b7 21,4% \u00b7 $1.701.720", "Manzana 125 g \u00b7 15,2% \u00b7 $1.204.560", "Manzana 500 g \u00b7 12,7% \u00b7 $1.005.720", "Fibrapro 250 g \u00b7 11,4% \u00b7 $908.850", "Manzana 250 g \u00b7 9,9% \u00b7 $784.350"]};
+const dl=(c,a,al)=>({color:c,font:{family:'Plus Jakarta Sans',weight:'800',size:10},anchor:a,align:al});
+const K=v=>'$'+Math.round(v/1000)+'k', N=v=>Math.round(v).toLocaleString('es-CO'), P=v=>'$'+Math.round(v).toLocaleString('es-CO'), M=v=>v>=1e6?'$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M':'$'+Math.round(v/1000)+' mil';
+const JL=["2 oct", "5 oct", "9 oct", "16 oct", "17 oct", "19 oct", "23 oct", "26 oct", "30 oct", "3 nov", "6 nov", "9 nov", "13 nov", "20 nov", "23 nov", "27 nov", "30 nov"];
+const JK=JL.slice(0,16);
+const GC=JL.map((l,i)=>i<9?FRESH:NAVY);
+const RC={'Fibrapro 125 g':'#a12b2b','Fibrapro 250 g':BLUE,'Fibrapro 500 g':'#a86a1a','Manzana 125 g':'#0e7a5f','Manzana 250 g':'#6b4e88','Manzana 500 g':AQUA};
+new Chart(document.getElementById('chartVD'),{type:'bar',data:{labels:JL,datasets:[{data:D.vd,backgroundColor:GC,borderRadius:3,barPercentage:0.7}]},options:{maintainAspectRatio:false,layout:{padding:{top:20}},plugins:{legend:{display:false},datalabels:{...dl(NAVY,'end','end'),formatter:K}},scales:{y:{...axisGrid,beginAtZero:true,ticks:{...axisGrid.ticks,callback:K}},x:axisPlain}}});
+new Chart(document.getElementById('chartRef'),{type:'bar',data:{labels:JL,datasets:D.refLab.map((n,i)=>({label:n,data:D.refV[i],backgroundColor:RC[n],borderRadius:0}))},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font,color:SLATE,boxWidth:12}},datalabels:{display:false}},scales:{y:{...axisGrid,stacked:true,ticks:{...axisGrid.ticks,callback:K}},x:{...axisPlain,stacked:true}}}});
+new Chart(document.getElementById('chartUDS'),{type:'line',data:{labels:JL,datasets:[{data:D.tu,borderColor:BLUE,backgroundColor:BLUE,pointRadius:4,borderWidth:2.5,tension:0}]},options:{maintainAspectRatio:false,layout:{padding:{top:20,right:12}},plugins:{legend:{display:false},datalabels:{...dl(NAVY,'end','top'),formatter:N}},scales:{y:{...axisGrid,beginAtZero:true,ticks:{...axisGrid.ticks,callback:N}},x:axisPlain}}});
+new Chart(document.getElementById('chartVR'),{type:'bar',data:{labels:D.ovLab,datasets:[{data:D.ovV,backgroundColor:D.ovLab.map(n=>RC[n]),borderRadius:3,barPercentage:0.55}]},options:{maintainAspectRatio:false,layout:{padding:{top:22}},plugins:{legend:{display:false},datalabels:{...dl(NAVY,'end','end'),formatter:M}},scales:{y:{...axisGrid,beginAtZero:true,ticks:{...axisGrid.ticks,callback:M}},x:{...axisPlain,ticks:{...axisPlain.ticks,maxRotation:30,minRotation:0}}}}});
+new Chart(document.getElementById('chartPie'),{type:'pie',data:{labels:D.ovPie,datasets:[{data:D.ovV,backgroundColor:D.ovLab.map(n=>RC[n]),borderColor:'#fff',borderWidth:2}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font,color:SLATE,boxWidth:12}},datalabels:{display:false}}}});
+new Chart(document.getElementById('chartTick'),{type:'bar',data:{labels:JL,datasets:[{data:D.tick,backgroundColor:GC,borderRadius:3,barPercentage:0.7}]},options:{maintainAspectRatio:false,layout:{padding:{top:20}},plugins:{legend:{display:false},datalabels:{...dl(NAVY,'end','end'),formatter:P}},scales:{y:{...axisGrid,beginAtZero:true,ticks:{...axisGrid.ticks,callback:P}},x:axisPlain}}});
+new Chart(document.getElementById('chartInvT'),{type:'line',data:{labels:JK.flatMap(l=>['Ap '+l,'Ci '+l]),datasets:[{data:D.invTot,borderColor:BLUE,backgroundColor:BLUE,pointRadius:4,tension:0}]},options:{maintainAspectRatio:false,layout:{padding:{top:22}},plugins:{legend:{display:false},datalabels:{display:false}},scales:{y:{...axisGrid,beginAtZero:true,ticks:{...axisGrid.ticks,callback:N}},x:{...axisPlain,ticks:{...axisPlain.ticks,maxRotation:60,minRotation:45,font:{...font,size:9}}}}}});
+new Chart(document.getElementById('chartInvR'),{type:'line',data:{labels:JK,datasets:Object.entries(D.invRef).map(([k,v])=>({label:k,data:v,borderColor:RC[k],backgroundColor:RC[k],pointRadius:4,tension:0}))},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font,color:SLATE,boxWidth:12}},datalabels:{display:false}},scales:{y:{...axisGrid,ticks:{...axisGrid.ticks,callback:N}},x:axisPlain}}});
+new Chart(document.getElementById('chartM'),{type:'bar',data:{labels:JL,datasets:[{data:D.mTot,backgroundColor:GC,borderRadius:3,barPercentage:0.7}]},options:{maintainAspectRatio:false,layout:{padding:{top:20}},plugins:{legend:{display:false},datalabels:dl(NAVY,'end','end')},scales:{y:{...axisGrid,beginAtZero:true},x:axisPlain}}});
+new Chart(document.getElementById('chartMay'),{type:'bar',data:{labels:["Surtibastos", "La Nueva Clave", "Motilon"],datasets:[{label:'20 nov',data:[420, 0, 19],backgroundColor:NAVY,borderRadius:3,barPercentage:0.8},{label:'27 nov',data:[158, 0, null],backgroundColor:SKY,borderRadius:3,barPercentage:0.8}]},options:{maintainAspectRatio:false,layout:{padding:{top:22}},plugins:{legend:{position:'bottom',labels:{font,color:SLATE,boxWidth:12}},datalabels:{...dl(NAVY,'end','end'),formatter:N}},scales:{y:{...axisGrid,beginAtZero:true,ticks:{...axisGrid.ticks,callback:N}},x:axisPlain}}});
+document.addEventListener('click',e=>{const b=e.target.closest('.vt button');if(!b)return;const box=b.closest('.chart-box');box.querySelectorAll('.vt button').forEach(x=>x.classList.toggle('on',x===b));box.querySelectorAll('[data-pane]').forEach(p=>p.style.display=p.dataset.pane===b.dataset.v?'':'none');window.dispatchEvent(new Event('resize'));});
+const GALERIA = [{"pdv": "Surtibastos", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f01.jpg"}, {"pdv": "Surtibastos", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f02.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f03.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f04.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f05.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f06.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f07.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f08.jpg"}, {"pdv": "La Nueva Clave", "meta": "Barranquilla · 20 de noviembre de 2026", "url": "fotos/f09.jpg"}, {"pdv": "La Nueva Clave", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g01.jpg"}, {"pdv": "Surtibastos", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g02.jpg"}, {"pdv": "Surtibastos", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g03.jpg"}, {"pdv": "Surtibastos", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g04.jpg"}, {"pdv": "Surtibastos", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g05.jpg"}, {"pdv": "Surtibastos", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g06.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g07.jpg"}, {"pdv": "Impulso en mayoristas", "meta": "Barranquilla · 27 de noviembre de 2026", "url": "fotos/g08.jpg"}];
+let carIndex=0,carTimer=null;
+function mostrarCarrusel(){const v=GALERIA[carIndex];if(!v)return;
+ const prevV=GALERIA[(carIndex-1+GALERIA.length)%GALERIA.length],nextV=GALERIA[(carIndex+1)%GALERIA.length];
+ const img=document.getElementById('carImg');img.style.opacity=0;
+ const pre=new Image();pre.referrerPolicy='no-referrer';pre.onload=function(){img.src=v.url;img.style.opacity=1;};pre.src=v.url;
+ document.getElementById('carImgPrev').src=prevV.url;document.getElementById('carImgNext').src=nextV.url;
+ document.getElementById('carPdv').textContent=v.pdv;document.getElementById('carMeta').textContent=v.meta;
+ document.getElementById('carCounter').textContent=(carIndex+1)+' / '+GALERIA.length;}
+function carSiguiente(){carIndex=(carIndex+1)%GALERIA.length;mostrarCarrusel();}
+function carAnterior(){carIndex=(carIndex-1+GALERIA.length)%GALERIA.length;mostrarCarrusel();}
+function reiniciarAutoplay(){clearInterval(carTimer);carTimer=setInterval(carSiguiente,4000);}
+document.getElementById('carNext').addEventListener('click',function(e){e.stopPropagation();carSiguiente();reiniciarAutoplay();});
+document.getElementById('carPrev').addEventListener('click',function(e){e.stopPropagation();carAnterior();reiniciarAutoplay();});
+document.getElementById('carStage').addEventListener('click',function(e){if(e.target.closest('.car-nav'))return;carSiguiente();reiniciarAutoplay();});
+document.getElementById('carSideLeft').addEventListener('click',function(){carAnterior();reiniciarAutoplay();});
+document.getElementById('carSideRight').addEventListener('click',function(){carSiguiente();reiniciarAutoplay();});
+mostrarCarrusel();reiniciarAutoplay();
+</script>
+</body></html>
